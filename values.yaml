@@ -5,6 +5,13 @@ image:
   tag: 3.2.1-nolib
   pullPolicy: IfNotPresent
 
+# A list of image pull secrets to be used for pulling the main container image.
+# For example:
+# imagePullSecrets:
+#   - name: my-registry-secret
+#   - name: another-registry-secret
+imagePullSecrets: []
+
 # The version of the hadoop libraries being used in the image.
 hadoopVersion: 3.2.1
 
@@ -26,7 +33,7 @@ hdfs:
   dataNode:
     # Will be used as dfs.datanode.hostname
     # You still need to set up services + ingress for every DN
-    # Datanodes will expect to 
+    # Datanodes will expect to
     externalHostname: example.com
     externalDataPortRangeStart: 50500
     externalHTTPPortRangeStart: 51000
